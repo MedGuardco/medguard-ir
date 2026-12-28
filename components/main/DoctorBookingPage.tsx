@@ -111,7 +111,7 @@ export default function DoctorBookingPage({
         />
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-5xl flex-col px-5 pb-12 pt-5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-end">
             <Link
               href="/doctors"
               aria-label="بازگشت به فهرست پزشکان"
@@ -128,27 +128,6 @@ export default function DoctorBookingPage({
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </Link>
-            <button
-              type="button"
-              aria-label={
-                isFavorite
-                  ? "حذف از علاقه‌مندی‌ها"
-                  : "افزودن به علاقه‌مندی‌ها"
-              }
-              aria-pressed={isFavorite}
-              onClick={toggleFavorite}
-              className="flex size-10 items-center justify-center rounded-full bg-white/15 backdrop-blur transition hover:bg-white/25"
-            >
-              <svg
-                aria-hidden="true"
-                className={`size-5 ${isFavorite ? "fill-rose-300 text-rose-300" : "fill-none"}`}
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="1.8"
-              >
-                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-              </svg>
-            </button>
           </div>
 
           <div className="mt-8 max-w-[62%]">

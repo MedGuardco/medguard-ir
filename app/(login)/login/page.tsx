@@ -11,12 +11,14 @@ import {
 import { PhoneNumberInput } from "@/components/ui/phone-number-input";
 
 const DEMO_OTP = "00000";
+const DEMO_PHONE = "09121234567";
+const DEMO_PHONE_E164 = "+989121234567";
 
 export default function LoginPage() {
   const router = useRouter();
   const [otpStep, setOtpStep] = useState(false);
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [otp, setOtp] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState(DEMO_PHONE_E164);
+  const [otp, setOtp] = useState(DEMO_OTP);
   const [otpError, setOtpError] = useState("");
   const otpId = useId();
 
@@ -86,6 +88,9 @@ export default function LoginPage() {
                 ))}
               </InputOTPGroup>
             </InputOTP>
+            <p className="text-xs text-gray-400" dir="rtl">
+              کد آزمایشی: ۰۰۰۰۰
+            </p>
             <Button
               type="button"
               variant="link"
@@ -93,7 +98,7 @@ export default function LoginPage() {
               className={"mt-5"}
               onClick={() => {
                 setOtpStep(false);
-                setOtp("");
+                setOtp(DEMO_OTP);
                 setOtpError("");
               }}
             >
@@ -106,7 +111,15 @@ export default function LoginPage() {
             )}
           </div>
         ) : (
-          <PhoneNumberInput onPhoneNumberChange={setPhoneNumber} />
+          <div className="flex flex-col gap-2">
+            <PhoneNumberInput
+              defaultPhoneNumber={DEMO_PHONE}
+              onPhoneNumberChange={setPhoneNumber}
+            />
+            <p className="text-xs text-gray-400" dir="rtl">
+              شماره آزمایشی: ۰۹۱۲۱۲۳۴۵۶۷
+            </p>
+          </div>
         )}
       </div>
       <div>

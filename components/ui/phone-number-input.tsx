@@ -11,24 +11,26 @@ import { parsePhoneNumberFromString } from "libphonenumber-js";
 
 type PhoneNumberInputProps = {
   onPhoneNumberChange: (phoneNumber: string) => void;
+  defaultPhoneNumber?: string;
 };
+
+function getE164PhoneNumber(countryCode: CountryOption["code"], value: string) {
+  const normalized = value
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+  const phoneNumber = parsePhoneNumberFromString(normalized, countryCode);
+  return phoneNumber?.isValid() ? phoneNumber.number : "";
+}
 
 export function PhoneNumberInput({
   onPhoneNumberChange,
+  defaultPhoneNumber = "",
 }: PhoneNumberInputProps) {
   const id = useId();
-  const [phone, setPhone] = useState("");
+  const [phone, setPhone] = useState(defaultPhoneNumber);
   const [country, setCountry] = useState<CountryOption>(
     countries.find((item) => item.code === "IR")!,
   );
-
-  function getE164PhoneNumber(countryCode: CountryOption["code"], value: string) {
-    const normalized = value
-      .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
-      .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
-    const phoneNumber = parsePhoneNumberFromString(normalized, countryCode);
-    return phoneNumber?.isValid() ? phoneNumber.number : "";
-  }
 
   function handleCountryChange(selectedCountry: CountryOption) {
     setCountry(selectedCountry);
